@@ -15,6 +15,11 @@ jobs:
       - run: pip install pymavlink pytest
       - name: Metrics + MAVLink proxy end-to-end tests
         run: python -m pytest -q tests
+      - name: Synthetic channel sim & HTML report smoke check
+        run: |
+          python tools/channel_model_sim.py --out sim_results --count 120
+          python tools/generate_report.py sim_results --out reports/link_report.html --synthetic
+          test -s reports/link_report.html
       - name: linkmetrics copies are identical
         run: diff tools/linkmetrics.py ros2_ws/src/comm_analyzer/comm_analyzer/linkmetrics.py
       - name: Shell scripts
