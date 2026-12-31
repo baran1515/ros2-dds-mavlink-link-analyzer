@@ -126,7 +126,7 @@ kendi iç bağlantıları (fizik ↔ otopilot) etkilenmez.
 ## 4. Kurulum
 
 ```bash
-git clone https://github.com/barankoc/sitl-ros2-haberlesme-sim.git && cd sitl-ros2-haberlesme-sim
+git clone https://github.com/baran1515/ros2-dds-mavlink-link-analyzer.git && cd ros2-dds-mavlink-link-analyzer
 ./setup/install_ros2_humble.sh            # ~10 dk
 ./setup/install_ardupilot_sitl.sh         # ~20-30 dk (ArduPilot + agent derlemesi)
 
@@ -217,4 +217,4 @@ Metodoloji, sonuç şablonu ve sonuçların yorumlanması: [docs/EXPERIMENTS.md]
 
 ---
 
-**Baran Koç** — [LinkedIn](https://linkedin.com/in/barankoc) · [GitHub](https://github.com/barankoc)
+**Baran Koç** — [LinkedIn](https://www.linkedin.com/in/baran-ko%C3%A7-b55427205/) · [GitHub](https://github.com/baran1515)
