@@ -1,6 +1,6 @@
 # SITL Otonom Uçuş ve Dağıtık Haberleşme Simülasyon Ortamı
 
-![CI](https://github.com/barankoc/sitl-ros2-haberlesme-sim/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/baran1515/ros2-dds-mavlink-link-analyzer/actions/workflows/ci.yml/badge.svg)
 ![ROS 2](https://img.shields.io/badge/ROS%202-Humble-22314E)
 ![DDS](https://img.shields.io/badge/DDS-CycloneDDS%20%7C%20XRCE-blue)
 ![ArduPilot](https://img.shields.io/badge/ArduPilot-SITL-orange)
