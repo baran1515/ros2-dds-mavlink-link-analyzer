@@ -68,9 +68,12 @@ flowchart LR
 
 * **Kurulum:** Ubuntu 22.04 üzerinde ROS 2 Humble, ArduPilot SITL (DDS etkin derleme) ve Micro XRCE-DDS
   Agent entegrasyonu — tekrarlanabilir betikler: [`setup/`](setup/), [`docker/Dockerfile`](docker/Dockerfile).
-* **Analiz:** Otonom araç ile yer birimleri arasındaki UDP/TCP paketlerinin gerçek zamanlı analizi:
-  MAVLink proxy'si (mesaj türü başına hız, `seq` tabanlı kayıp, sıra bozulması, RFC 3550 jitter) ve
+* **Analiz:** Otonom araç ile yer birimleri arasındaki **UDP** paketlerinin gerçek zamanlı analizi:
+  MAVLink UDP proxy'si (mesaj türü başına hız, `seq` tabanlı kayıp, sıra bozulması, RFC 3550 jitter) ve
   ROS 2 düğümleri (RTT, kayıp, jitter, telemetri kesinti süreleri).
+* **İleri Seviye Analiz Araçları:** `tools/channel_model_sim.py` (sentetik Gilbert-Elliott burst/jitter),
+  `tools/generate_report.py` (inline-SVG HTML rapor), `tools/qos_advisor.py` (CSV verisine göre DDS QoS
+  önerisi) ve `tools/batch_compare.py` (iki deney dizini fark tablosu).
 * **Test:** Yapay gecikme ve paket kaybı senaryolarında (`wifi`, `degraded`, `bad`, `burst`, `outage`)
   DDS QoS ayarlarının (RELIABLE / BEST_EFFORT, history depth), mesaj hızı ve boyutunun haberleşme
   sürekliliğine etkisinin denenmesi — [`scripts/run_experiments.sh`](scripts/run_experiments.sh).

@@ -173,32 +173,47 @@ class LinkProxy:
         if self.writer:
             self._fh.flush()
 
+    def close(self):
+        for s in (self.vehicle_sock, self.gcs_sock):
+            try:
+                s.close()
+            except OSError:
+                pass
+        if self.writer:
+            try:
+                self._fh.close()
+            except OSError:
+                pass
+
     def run(self):
         t0 = last = time.time()
-        while self.running:
-            now = time.time()
-            timeout = 0.01
-            if self.queue:
-                timeout = max(0.0, min(timeout, self.queue[0][0] - now))
-            r, _, _ = select.select([self.vehicle_sock, self.gcs_sock], [], [], timeout)
-            now = time.time()
-            for s in r:
-                try:
-                    data, addr = s.recvfrom(65535)
-                except (ConnectionResetError, OSError):
-                    continue
-                if s is self.vehicle_sock:
-                    self.vehicle_addr = addr
-                    self._enqueue("down", data, now)
-                else:
-                    self._enqueue("up", data, now)
-            self._flush(now)
-            if now - last >= 1.0:
-                self.report(now - t0, now - last)
-                last = now
-            if self.args.duration and now - t0 >= self.args.duration:
-                break
-        self.summary()
+        try:
+            while self.running:
+                now = time.time()
+                timeout = 0.01
+                if self.queue:
+                    timeout = max(0.0, min(timeout, self.queue[0][0] - now))
+                r, _, _ = select.select([self.vehicle_sock, self.gcs_sock], [], [], timeout)
+                now = time.time()
+                for s in r:
+                    try:
+                        data, addr = s.recvfrom(65535)
+                    except (ConnectionResetError, OSError):
+                        continue
+                    if s is self.vehicle_sock:
+                        self.vehicle_addr = addr
+                        self._enqueue("down", data, now)
+                    else:
+                        self._enqueue("up", data, now)
+                self._flush(now)
+                if now - last >= 1.0:
+                    self.report(now - t0, now - last)
+                    last = now
+                if self.args.duration and now - t0 >= self.args.duration:
+                    break
+            self.summary()
+        finally:
+            self.close()
 
     def summary(self):
         print("\n=== summary ===")
